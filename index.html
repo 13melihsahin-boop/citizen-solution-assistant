@@ -1,1 +1,163 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vatandaş Çözüm Asistanı</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: Arial, sans-serif;
+  background: #E5E4E2;
+  color: #000000;
+  margin: 0;
+}
+header {
+  background: #000000;
+  color: #D4AF37;
+  padding: 30px 15px;
+  text-align: center;
+}
+main {
+  max-width: 800px;
+  margin: 30px auto;
+  background: #FFFFFF;
+  padding: 25px;
+  border-radius: 12px;
+}
+label {
+  display: block;
+  font-weight: bold;
+  margin-top: 15px;
+}
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #696969;
+  border-radius: 6px;
+  font: inherit;
+}
+button {
+  background: #D4AF37;
+  color: #000000;
+  padding: 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  width: 100%;
+  margin-top: 10px;
+}
+#sonuc {
+  min-height: 240px;
+}
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #696969;
+}
+</style>
+</head>
+<body>
 
+<header>
+<h1>Vatandaş Çözüm Asistanı</h1>
+<p>Toplumsal sorunlara birlikte çözüm üretelim.</p>
+</header>
+
+<main>
+<h2>Başvuru Oluştur</h2>
+
+<form id="basvuru">
+<label for="kategori">Sorun kategorisi</label>
+<select id="kategori">
+<option value="Belediye veya ulaşım idaresi">Toplu taşıma</option>
+<option value="İlgili belediye">Yol ve kaldırım</option>
+<option value="İlgili belediye">Çevre ve temizlik</option>
+<option value="İlgili belediye veya dağıtım şirketi">Sokak aydınlatması</option>
+<option value="İlgili belediye veya kamu kurumu">Engelli erişilebilirliği</option>
+<option value="İlgili belediye">Sokak hayvanları</option>
+<option value="İlgili su ve kanalizasyon idaresi">Su ve altyapı</option>
+<option value="İlgili kamu kurumu">Diğer</option>
+</select>
+
+<label for="konum">Sorunun bulunduğu yer</label>
+<input id="konum" placeholder="İl, ilçe, mahalle, cadde" required>
+
+<label for="sorun">Sorunu açıklayın</label>
+<textarea id="sorun" rows="5" required
+placeholder="Yaşanan sorunu ayrıntılı olarak yazın."></textarea>
+
+<label for="cozum">Çözüm öneriniz</label>
+<textarea id="cozum" rows="3" required
+placeholder="Nasıl bir çözüm istiyorsunuz?"></textarea>
+
+<button type="submit">Başvuru Metni Oluştur</button>
+</form>
+
+<h2>Hazırlanan Başvuru</h2>
+<p id="kurum"></p>
+<textarea id="sonuc" readonly></textarea>
+<button id="kopyala" type="button">Metni Kopyala</button>
+<p id="durum" role="status"></p>
+
+<p>Önerilen kurum bilgilendirme amaçlıdır.
+Başvurmadan önce yetkili kurumu doğrulayınız.
+Bu uygulama resmî başvuru göndermez.</p>
+</main>
+
+<footer>
+Vatandaş Çözüm Asistanı | Açık Kaynak | MIT Lisansı
+</footer>
+
+<script>
+const el = id => document.getElementById(id);
+
+el("basvuru").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const kategori = el("kategori");
+  const kurum = kategori.value;
+  const konu = kategori.options[kategori.selectedIndex].text;
+  const konum = el("konum").value.trim();
+  const sorun = el("sorun").value.trim();
+  const cozum = el("cozum").value.trim();
+
+  if (!konum || !sorun || !cozum) {
+    el("durum").textContent = "Lütfen tüm alanları doldurun.";
+    return;
+  }
+
+  el("kurum").textContent = "Önerilen kurum: " + kurum;
+
+  el("sonuc").value =
+    "Konu: " + konu + " hakkında çözüm talebi\n\n" +
+    "Sayın Yetkili,\n\n" +
+    konum + " adresinde aşağıdaki sorun yaşanmaktadır:\n\n" +
+    sorun + "\n\n" +
+    "Çözüm önerim:\n" + cozum + "\n\n" +
+    "Konunun yerinde incelenmesini, gerekli çalışmaların " +
+    "yapılmasını ve tarafıma bilgi verilmesini " +
+    "saygılarımla arz ederim.";
+
+  el("durum").textContent = "Başvuru metni hazırlandı.";
+});
+
+el("kopyala").addEventListener("click", async function() {
+  if (!el("sonuc").value) {
+    el("durum").textContent = "Önce başvuru oluşturun.";
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(el("sonuc").value);
+    el("durum").textContent = "Metin kopyalandı.";
+  } catch {
+    el("sonuc").select();
+    el("durum").textContent = "CTRL+C ile metni kopyalayın.";
+  }
+});
+</script>
+
+</body>
+</html>
