@@ -1,163 +1,68 @@
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vatandaş Çözüm Asistanı</title>
-<style>
-* { box-sizing: border-box; }
-body {
-  font-family: Arial, sans-serif;
-  background: #E5E4E2;
-  color: #000000;
-  margin: 0;
-}
-header {
-  background: #000000;
-  color: #D4AF37;
-  padding: 30px 15px;
-  text-align: center;
-}
-main {
-  max-width: 800px;
-  margin: 30px auto;
-  background: #FFFFFF;
-  padding: 25px;
-  border-radius: 12px;
-}
-label {
-  display: block;
-  font-weight: bold;
-  margin-top: 15px;
-}
-input, select, textarea {
-  width: 100%;
-  padding: 12px;
-  margin: 8px 0;
-  border: 1px solid #696969;
-  border-radius: 6px;
-  font: inherit;
-}
-button {
-  background: #D4AF37;
-  color: #000000;
-  padding: 14px;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: bold;
-  width: 100%;
-  margin-top: 10px;
-}
-#sonuc {
-  min-height: 240px;
-}
-footer {
-  text-align: center;
-  padding: 20px;
-  color: #696969;
-}
-</style>
-</head>
-<body>
-
-<header>
-<h1>Vatandaş Çözüm Asistanı</h1>
-<p>Toplumsal sorunlara birlikte çözüm üretelim.</p>
-</header>
-
-<main>
-<h2>Başvuru Oluştur</h2>
-
-<form id="basvuru">
-<label for="kategori">Sorun kategorisi</label>
-<select id="kategori">
-<option value="Belediye veya ulaşım idaresi">Toplu taşıma</option>
-<option value="İlgili belediye">Yol ve kaldırım</option>
-<option value="İlgili belediye">Çevre ve temizlik</option>
-<option value="İlgili belediye veya dağıtım şirketi">Sokak aydınlatması</option>
-<option value="İlgili belediye veya kamu kurumu">Engelli erişilebilirliği</option>
-<option value="İlgili belediye">Sokak hayvanları</option>
-<option value="İlgili su ve kanalizasyon idaresi">Su ve altyapı</option>
-<option value="İlgili kamu kurumu">Diğer</option>
-</select>
-
-<label for="konum">Sorunun bulunduğu yer</label>
-<input id="konum" placeholder="İl, ilçe, mahalle, cadde" required>
-
-<label for="sorun">Sorunu açıklayın</label>
-<textarea id="sorun" rows="5" required
-placeholder="Yaşanan sorunu ayrıntılı olarak yazın."></textarea>
-
-<label for="cozum">Çözüm öneriniz</label>
-<textarea id="cozum" rows="3" required
-placeholder="Nasıl bir çözüm istiyorsunuz?"></textarea>
-
-<button type="submit">Başvuru Metni Oluştur</button>
-</form>
-
-<h2>Hazırlanan Başvuru</h2>
-<p id="kurum"></p>
-<textarea id="sonuc" readonly></textarea>
-<button id="kopyala" type="button">Metni Kopyala</button>
-<p id="durum" role="status"></p>
-
-<p>Önerilen kurum bilgilendirme amaçlıdır.
-Başvurmadan önce yetkili kurumu doğrulayınız.
-Bu uygulama resmî başvuru göndermez.</p>
-</main>
-
-<footer>
-Vatandaş Çözüm Asistanı | Açık Kaynak | MIT Lisansı
-</footer>
-
-<script>
-const el = id => document.getElementById(id);
-
-el("basvuru").addEventListener("submit", function(e) {
-  e.preventDefault();
-
-  const kategori = el("kategori");
-  const kurum = kategori.value;
-  const konu = kategori.options[kategori.selectedIndex].text;
-  const konum = el("konum").value.trim();
-  const sorun = el("sorun").value.trim();
-  const cozum = el("cozum").value.trim();
-
-  if (!konum || !sorun || !cozum) {
-    el("durum").textContent = "Lütfen tüm alanları doldurun.";
-    return;
-  }
-
-  el("kurum").textContent = "Önerilen kurum: " + kurum;
-
-  el("sonuc").value =
-    "Konu: " + konu + " hakkında çözüm talebi\n\n" +
-    "Sayın Yetkili,\n\n" +
-    konum + " adresinde aşağıdaki sorun yaşanmaktadır:\n\n" +
-    sorun + "\n\n" +
-    "Çözüm önerim:\n" + cozum + "\n\n" +
-    "Konunun yerinde incelenmesini, gerekli çalışmaların " +
-    "yapılmasını ve tarafıma bilgi verilmesini " +
-    "saygılarımla arz ederim.";
-
-  el("durum").textContent = "Başvuru metni hazırlandı.";
-});
-
-el("kopyala").addEventListener("click", async function() {
-  if (!el("sonuc").value) {
-    el("durum").textContent = "Önce başvuru oluşturun.";
-    return;
-  }
-  try {
-    await navigator.clipboard.writeText(el("sonuc").value);
-    el("durum").textContent = "Metin kopyalandı.";
-  } catch {
-    el("sonuc").select();
-    el("durum").textContent = "CTRL+C ile metni kopyalayın.";
-  }
-});
-</script>
-
-</body>
-</html>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vatandaş Çözüm Asistanı V2.0</title><style>
+*{box-sizing:border-box}body{margin:0;background:#E5E4E2;color:#000;font:16px/1.5 Arial,sans-serif}header{background:#000;color:#D4AF37;padding:28px 20px;text-align:center}h1{margin:10px 0;font-size:clamp(24px,4vw,36px)}main{max-width:1000px;margin:24px auto;padding:0 16px}.panel{background:#fff;border-radius:14px;padding:24px;margin-bottom:20px}label{display:block;font-weight:bold;margin:14px 0 5px}input,select,textarea,button{font:inherit;width:100%;padding:12px;border:1px solid #696969;border-radius:7px;background:#fff;color:#000}textarea{min-height:110px;resize:vertical}button{background:#D4AF37;border:0;font-weight:bold;cursor:pointer;margin-top:12px}button:focus-visible,a:focus-visible{outline:3px solid #696969}header button{width:auto}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.muted{color:#696969;font-size:14px}a{color:#000;text-decoration:underline}#output{min-height:300px}footer{text-align:center;padding:20px;color:#696969}#count{font-weight:bold}.over{color:#000;background:#D4AF37;padding:4px}@media(max-width:600px){.grid{grid-template-columns:1fr}.panel{padding:16px}}@media print{header,footer,#entry,.actions,#notice,#links,#count,#status,#resultTitle,#authority{display:none!important}body,main,.panel{background:#fff;margin:0;padding:0}#output{display:none}#printText{display:block!important;white-space:pre-wrap;overflow-wrap:anywhere;font:12pt/1.6 Arial}}#printText{display:none}
+</style></head><body><header><button id="language" type="button">English</button><h1 data-t="title"></h1><div data-t="subtitle"></div></header><main><section class="panel" id="entry"><h2 data-t="create"></h2><p class="muted" data-t="privacy"></p><form id="form"><label for="type" data-t="type"></label><select id="type"></select><div class="grid"><div><label for="province" data-t="province"></label><select id="province" required></select></div><div><label for="district" data-t="district"></label><input id="district" required maxlength="100"></div></div><label for="location" data-t="location"></label><input id="location" maxlength="250"><label for="category" data-t="category"></label><select id="category" required></select><label for="agency" data-t="agency"></label><input id="agency" maxlength="180"><p class="muted" data-t="agencyHelp"></p><label for="problem" id="problemLabel"></label><textarea id="problem" required maxlength="6000"></textarea><div id="appealFields" hidden><label for="reference" data-t="reference"></label><input id="reference" maxlength="150"><label for="reply" data-t="reply"></label><textarea id="reply" maxlength="6000"></textarea></div><label for="solution" id="solutionLabel"></label><textarea id="solution" required maxlength="6000"></textarea><button data-t="generate"></button></form></section><section class="panel"><h2 id="resultTitle" data-t="result"></h2><p id="authority"></p><label for="output" data-t="edit"></label><textarea id="output"></textarea><div id="count" aria-live="polite"></div><div class="grid actions"><button id="copy" data-t="copy"></button><button id="pdf" data-t="pdf"></button></div><p id="status" role="status"></p><div id="links"><h3 data-t="links"></h3><div id="linkList"></div></div><p id="notice" class="muted" data-t="notice"></p><div id="printText"></div></section></main><footer>Vatandaş Çözüm Asistanı · V2.0 · MIT</footer><script>
+'use strict';const $=id=>document.getElementById(id);let lang='tr';const dict={tr:{title:'Vatandaş Çözüm Asistanı',subtitle:'Toplumsal sorunlara birlikte çözüm üretelim.',create:'Başvuru oluştur',privacy:'Bilgiler bu uygulamada sunucuya gönderilmez. Hassas kişisel bilgileri yazmayın.',type:'Başvuru türü',province:'İl',district:'İlçe (elle yazınız)',location:'Mahalle, cadde veya konum (isteğe bağlı)',category:'Sorun kategorisi',agency:'Muhatap kurum (isteğe bağlı)',agencyHelp:'Boş bırakırsanız kategoriye göre kurum önerilir. Yetkiyi doğrulayınız.',reference:'Önceki başvuru numarası ve tarihi',reply:'Gelen cevabın özeti',generate:'Başvuru metni oluştur',result:'Hazırlanan başvuru',edit:'Metni düzenleyebilirsiniz',copy:'Metni kopyala',pdf:'PDF olarak kaydet / Yazdır',links:'Resmî başvuru kanalları',notice:'Bu bağımsız uygulama resmî kurum değildir; başvuru göndermez. Kurum önerileri kesin değildir. İtiraz taslağı yasal itiraz yollarının veya sürelerinin yerine geçmez. 3.000 karakter hedefi için güncel CİMER sınırını kontrol edin.',choose:'Seçiniz',types:['Çözüm talebi','Gelen cevabın yeniden değerlendirilmesi','Bilgi edinme başvurusu'],problems:['Sorunu açıklayın','İtiraz gerekçenizi açıklayın','Bilgi talebinizin konusunu açıklayın'],solutions:['Çözüm öneriniz','Yeniden değerlendirme talebiniz','İstediğiniz bilgi veya belgeler'],copied:'Metin kopyalandı.',manual:'Metni seçip Ctrl+C ile kopyalayın.',empty:'Önce başvuru oluşturun.',over:' — hedef sınır aşıldı',recommended:'Muhatap: ',characters:'karakter'},en:{title:'Citizen Solution Assistant',subtitle:'Working together to improve public services.',create:'Create a request',privacy:'This app does not send form data to a server. Do not enter sensitive personal information.',type:'Request type',province:'Province',district:'District (enter manually)',location:'Neighbourhood, street or location (optional)',category:'Issue category',agency:'Recipient authority (optional)',agencyHelp:'Leave blank for a suggested authority. Verify jurisdiction.',reference:'Previous request number and date',reply:'Summary of the response',generate:'Generate request',result:'Prepared request',edit:'You can edit this text',copy:'Copy text',pdf:'Save as PDF / Print',links:'Official application channels',notice:'This independent app is not a government agency and does not submit requests. Authority suggestions are provisional. A reconsideration draft does not replace formal appeals or legal deadlines. Verify the current CİMER limit; 3,000 is a drafting target.',choose:'Select',types:['Service improvement request','Request for reconsideration','Access to information request'],problems:['Describe the issue','Explain your grounds for reconsideration','Describe the subject of your information request'],solutions:['Proposed solution','Requested reconsideration','Information or documents requested'],copied:'Text copied.',manual:'Select the text and press Ctrl+C.',empty:'Generate a request first.',over:' — target exceeded',recommended:'Recipient: ',characters:'characters'}};
+const provinces='Adana|Adıyaman|Afyonkarahisar|Ağrı|Amasya|Ankara|Antalya|Artvin|Aydın|Balıkesir|Bilecik|Bingöl|Bitlis|Bolu|Burdur|Bursa|Çanakkale|Çankırı|Çorum|Denizli|Diyarbakır|Edirne|Elazığ|Erzincan|Erzurum|Eskişehir|Gaziantep|Giresun|Gümüşhane|Hakkâri|Hatay|Isparta|Mersin|İstanbul|İzmir|Kars|Kastamonu|Kayseri|Kırklareli|Kırşehir|Kocaeli|Konya|Kütahya|Malatya|Manisa|Kahramanmaraş|Mardin|Muğla|Muş|Nevşehir|Niğde|Ordu|Rize|Sakarya|Samsun|Siirt|Sinop|Sivas|Tekirdağ|Tokat|Trabzon|Tunceli|Şanlıurfa|Uşak|Van|Yozgat|Zonguldak|Aksaray|Bayburt|Karaman|Kırıkkale|Batman|Şırnak|Bartın|Ardahan|Iğdır|Yalova|Karabük|Kilis|Osmaniye|Düzce'.split('|').sort((a,b)=>a.localeCompare(b,'tr'));
+const agencies={municipal:['İlgili belediye','Relevant municipality'],transport:['İlgili belediye veya ulaşım idaresi','Relevant municipality or transport authority'],water:['İlgili su ve kanalizasyon idaresi','Relevant water and sewerage authority'],power:['İlgili elektrik dağıtım şirketi','Relevant electricity distributor'],gas:['İlgili doğal gaz dağıtım şirketi','Relevant gas distributor'],health:['İl Sağlık Müdürlüğü','Provincial Health Directorate'],education:['İl/İlçe Millî Eğitim Müdürlüğü','Provincial or district education directorate'],social:['İlgili sosyal hizmet kurumu veya belediye','Relevant social services authority or municipality'],environment:['İlgili belediye veya Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü','Relevant municipality or provincial environment directorate'],traffic:['İlgili trafik birimi veya yol idaresi','Relevant traffic or road authority'],consumer:['İlgili tüketici hakem heyeti veya Ticaret İl Müdürlüğü','Relevant consumer arbitration committee or trade directorate'],telecom:['İlgili işletmeci veya BTK','Relevant operator or ICT Authority'],other:['İlgili kamu kurumu','Relevant public authority']};
+const categories=`Toplu taşıma|Public transport|transport
+Otobüs durağı|Bus stop|transport
+Otobüs seferleri|Bus services|transport
+Metro ve tramvay|Metro and tram|transport
+Yol ve asfalt|Road surface|municipal
+Kaldırım|Pavement|municipal
+Yaya geçidi|Pedestrian crossing|traffic
+Trafik ışıkları|Traffic lights|traffic
+Trafik yoğunluğu|Traffic congestion|traffic
+Otopark|Parking|municipal
+Engelli erişimi|Accessibility|municipal
+Sokak aydınlatması|Street lighting|power
+Park ve bahçe|Parks and gardens|municipal
+Çocuk oyun alanı|Playgrounds|municipal
+Spor alanı|Sports facilities|municipal
+Çöp toplama|Waste collection|municipal
+Geri dönüşüm|Recycling|municipal
+Sokak temizliği|Street cleaning|municipal
+Gürültü|Noise|environment
+Hava kirliliği|Air pollution|environment
+Su kirliliği|Water pollution|environment
+Kaçak döküm|Illegal dumping|environment
+Su kesintisi|Water outage|water
+Su kaçağı|Water leak|water
+Kanalizasyon|Sewerage|water
+Yağmur suyu ve sel|Stormwater and flooding|water
+Elektrik kesintisi|Power outage|power
+Doğal gaz|Natural gas|gas
+İnternet altyapısı|Internet infrastructure|telecom
+Telefon hizmetleri|Telephone services|telecom
+Sağlık hizmetleri|Health services|health
+Hastane randevusu|Hospital appointments|health
+Aile sağlığı merkezi|Primary care|health
+Okul ve eğitim|Schools and education|education
+Okul güvenliği|School safety|education
+Öğrenci hizmetleri|Student services|education
+Sosyal yardım|Social assistance|social
+Yaşlı bakımı|Elderly care|social
+Engelli hizmetleri|Disability services|social
+Çocuk ve aile hizmetleri|Child and family services|social
+Sokak hayvanları|Street animals|municipal
+Veteriner hizmetleri|Veterinary services|municipal
+İmar ve yapı|Planning and buildings|municipal
+Riskli yapı|Unsafe buildings|environment
+Zabıta hizmetleri|Municipal enforcement|municipal
+Pazar yerleri|Public markets|municipal
+Tüketici sorunları|Consumer issues|consumer
+Fiyat etiketi|Price labelling|consumer
+Dijital kamu hizmetleri|Digital public services|other
+Diğer|Other|other`.split('\n').map(x=>x.split('|'));
+const links={cimer:['CİMER','https://www.cimer.gov.tr/'],gov:['e-Devlet / e-Government','https://www.turkiye.gov.tr/'],ibb:['İBB 153','https://cozummerkezi.ibb.istanbul/'],btk:['BTK','https://www.btk.gov.tr/'],saglik:['Sağlık Bakanlığı / Ministry of Health','https://www.saglik.gov.tr/'],meb:['Millî Eğitim Bakanlığı / Ministry of Education','https://www.meb.gov.tr/'],ticaret:['Ticaret Bakanlığı / Ministry of Trade','https://www.ticaret.gov.tr/']};
+function options(el,items,placeholder=false){const old=el.value;el.replaceChildren();if(placeholder)el.add(new Option(dict[lang].choose,''));items.forEach(([v,t])=>el.add(new Option(t,v)));if([...el.options].some(o=>o.value===old))el.value=old;}
+function selected(){return categories[Number($('category').value)]||categories[49]}
+function recipient(){let a=agencies[selected()[2]][lang==='tr'?0:1];if($('province').value==='İstanbul'&&selected()[2]==='transport')a=lang==='tr'?'İBB / İETT veya ilgili ulaşım işletmesi':'İBB / İETT or relevant transport operator';return $('agency').value.trim()||a;}
+function updateLinks(){const keys=['cimer','gov'];if($('province').value==='İstanbul')keys.push('ibb');const k={telecom:'btk',health:'saglik',education:'meb',consumer:'ticaret'}[selected()[2]];if(k)keys.push(k);$('linkList').replaceChildren();keys.forEach(k=>{const p=document.createElement('p'),a=document.createElement('a');a.href=links[k][1];a.textContent=links[k][0];a.target='_blank';a.rel='noopener noreferrer';p.append(a);$('linkList').append(p)})}
+function labels(){const d=dict[lang],i=Number($('type').value);$('problemLabel').textContent=d.problems[i];$('solutionLabel').textContent=d.solutions[i];$('appealFields').hidden=i!==1;updateLinks()}
+function count(){const n=Array.from($('output').value).length;$('count').textContent=n+' / 3000 '+dict[lang].characters+(n>3000?dict[lang].over:'');$('count').classList.toggle('over',n>3000);$('printText').textContent=$('output').value;}
+function render(){document.documentElement.lang=lang;document.title=dict[lang].title+' V2.0';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=dict[lang][e.dataset.t]);$('language').textContent=lang==='tr'?'English':'Türkçe';options($('type'),dict[lang].types.map((x,i)=>[String(i),x]));options($('province'),provinces.map(x=>[x,x]),true);options($('category'),categories.map((x,i)=>[String(i),x[lang==='tr'?0:1]]),true);labels();count();$('status').textContent='';}
+$('language').onclick=()=>{lang=lang==='tr'?'en':'tr';render()};$('type').onchange=labels;$('province').onchange=updateLinks;$('category').onchange=updateLinks;$('output').oninput=count;
+$('form').onsubmit=e=>{e.preventDefault();const d=dict[lang],i=Number($('type').value),cat=selected()[lang==='tr'?0:1],a=recipient(),place=[$('province').value,$('district').value.trim(),$('location').value.trim()].filter(Boolean).join(', '),p=$('problem').value.trim(),s=$('solution').value.trim(),r=$('reference').value.trim(),reply=$('reply').value.trim();if(!p||!s||!$('district').value.trim())return;let body;if(lang==='tr'){body=i===0?`${place} konumunda ${cat.toLocaleLowerCase('tr')} konusunda aşağıdaki sorun yaşanmaktadır:\n\n${p}\n\nÇözüm talebim:\n${s}\n\nKonunun yetki alanınız kapsamında incelenmesini, uygun çalışmaların yapılmasını ve sonucundan tarafıma bilgi verilmesini arz ederim.`:i===1?`Önceki başvuru: ${r||'Belirtilmedi'}\nKonum: ${place}\nGelen cevap: ${reply||'Belirtilmedi'}\n\nYeniden değerlendirme gerekçem:\n${p}\n\nTalebim:\n${s}\n\nBaşvurumun gerekçelerim doğrultusunda yeniden incelenmesini ve gerekçeli cevap verilmesini arz ederim.`:`4982 sayılı Bilgi Edinme Hakkı Kanunu kapsamında, kurumunuzun görev alanına giren aşağıdaki konuda bilgi talep ediyorum.\n\nKonum: ${place}\nKonu: ${p}\n\nTalep edilen bilgi veya belgeler:\n${s}\n\nMevzuat kapsamında paylaşılabilir bilgi ve belgelerin tarafıma iletilmesini arz ederim.`;$('output').value=`Muhatap: ${a}\nKonu: ${cat} – ${d.types[i]}\n\nSayın Yetkili,\n\n${body}\n\nSaygılarımla.`}else{body=i===0?`Location: ${place}\n\nIssue:\n${p}\n\nProposed solution:\n${s}\n\nPlease investigate this issue within your jurisdiction, take appropriate action and inform me of the outcome.`:i===1?`Previous request: ${r||'Not specified'}\nLocation: ${place}\nResponse: ${reply||'Not specified'}\n\nGrounds for reconsideration:\n${p}\n\nRequested action:\n${s}\n\nPlease reconsider my request and provide a reasoned response.`:`Under Türkiye’s Right to Information Act No. 4982, I request information within your authority.\n\nLocation: ${place}\nSubject: ${p}\n\nRequested information or documents:\n${s}\n\nPlease provide the information that may be disclosed under applicable law.`;$('output').value=`To: ${a}\nSubject: ${cat} – ${d.types[i]}\n\nDear Sir or Madam,\n\n${body}\n\nRespectfully.`}$('authority').textContent=d.recommended+a;$('status').textContent='';count();$('output').focus();};
+$('copy').onclick=async()=>{if(!$('output').value.trim()){ $('status').textContent=dict[lang].empty;return;}try{await navigator.clipboard.writeText($('output').value);$('status').textContent=dict[lang].copied}catch(e){$('output').select();$('status').textContent=dict[lang].manual}};$('pdf').onclick=()=>{if(!$('output').value.trim()){$('status').textContent=dict[lang].empty;return}count();window.print()};render();
+</script></body></html>
